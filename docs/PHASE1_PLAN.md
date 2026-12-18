@@ -73,14 +73,9 @@ smartdine/
 
 ## 2. Server Architecture
 
-- **Backend**: FastAPI running locally on `http://127.0.0.1:8000` via Uvicorn.
+- **Single FastAPI Server**: FastAPI running locally on `http://127.0.0.1:8000` via Uvicorn serves both the REST/WebSocket API and the static frontend (`frontend/` mounted at `/` via `StaticFiles(html=True)`), with `/` redirecting to `/admin/login.html`.
   - Database: SQLite by default in development via `sqlite:///./smartdine.db`, dynamically swappable to MySQL via `DATABASE_URL` in `.env`.
-  - CORS: Configured via `CORSMiddleware` to allow origins `http://localhost:8080` and `http://127.0.0.1:8080`.
-- **Frontend**: Plain static HTML/CSS/JS served locally on `http://localhost:8080` via Python's built-in static server:
-  ```powershell
-  python -m http.server 8080 --directory frontend
-  ```
-  Customer entry page: `http://localhost:8080/customer/index.html` (or `http://localhost:8080/customer/`).
+  - Customer entry page: `http://127.0.0.1:8000/customer/` (or `http://127.0.0.1:8000/customer/index.html`).
 
 ---
 

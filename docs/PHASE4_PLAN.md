@@ -10,7 +10,8 @@
 
 Phase 4 delivers the **public-facing customer ordering flow** used by diners at a table:
 - **Backend (`backend/app/api/public_sessions.py`, `app/utils/rate_limiter.py`, `app/schemas/public.py`)**: Table session creation/reuse from signed QR tokens, public menu retrieval, server-side order pricing & creation (with WebSocket `order_created` notifications), order listing/detail, cancellation while `PLACED`, and per-IP sliding-window rate limiting.
-- **Frontend (`frontend/customer/`, `frontend/shared/api.js`)**: Mobile-first plain HTML5/CSS3/vanilla ES6+ JS pages (`index.html`, `menu.html`, `cart.html`, `track.html`, `payment.html`) with `localStorage` cart and session token management.
+- **Single-Server Deployment**: Both the API and `frontend/customer/` are served on the same origin by FastAPI (`uvicorn app.main:app --reload`).
+- **QR Entry URL**: `/customer/?t=<table_token>` (or `{FRONTEND_BASE_URL}/customer/?t=<table_token>` when configured).
 - **Database**: Reuses the existing `table_sessions`, `orders`, `order_items`, `tables`, `categories`, `menu_items`, and `modifiers` models from Phase 2/3 without schema changes.
 
 ---

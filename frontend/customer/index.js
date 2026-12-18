@@ -25,6 +25,11 @@ async function startQrSession(qrToken) {
   welcomeSubtitleEl.textContent = 'Validating your table QR code...';
 
   try {
+    const resolved = await publicRequest(`/public/resolve-table?t=${encodeURIComponent(qrToken)}`);
+    sessionRestaurantEl.textContent = resolved.restaurant_name;
+    sessionTableEl.textContent = resolved.table_number;
+    welcomeSubtitleEl.textContent = `Table ${resolved.table_number} verified. Starting session...`;
+
     const data = await publicRequest('/public/sessions', {
       method: 'POST',
       body: JSON.stringify({ qr_token: qrToken }),
@@ -105,7 +110,7 @@ async function checkHealth() {
     dbStatusEl.textContent = 'Unavailable';
     dbStatusEl.className = 'badge badge-error';
 
-    errorMsgEl.textContent = `Connection error: ${err.message}. Make sure the FastAPI backend is running on http://127.0.0.1:8000.`;
+    errorMsgEl.textContent = `Connection error: ${err.message}. Make sure the FastAPI server is running.`;
     errorMsgEl.hidden = false;
     lastCheckedEl.innerHTML = escapeHtml(formatDateTime(new Date()));
   } finally {

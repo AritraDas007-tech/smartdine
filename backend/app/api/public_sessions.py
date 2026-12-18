@@ -9,14 +9,13 @@ from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Dict, List
 
-import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.deps import get_db, get_public_user
 from app.api.kitchen import _kitchen_order_query, _to_kitchen_order_read
 from app.core.config import settings
-from app.core.qr import decode_table_qr_token
+from app.core.qr import resolve_active_table_from_qr_token
 from app.core.security import create_session_token
 from app.models.menu import Category, MenuItem, Modifier
 from app.models.order import Order, OrderItem, OrderStatus
@@ -104,37 +103,7 @@ def _menu_item_response(item: MenuItem) -> MenuItemResponse:
 @router.post("/sessions", response_model=SessionResponse)
 def create_session(payload: SessionCreate, db: Session = Depends(get_db)):
     """Exchanges a table QR token for a customer session token (reuses an active session)."""
-    try:
-        qr = decode_table_qr_token(payload.qr_token)
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="QR code token has expired")
-    except (jwt.PyJWTError, ValueError):
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or tampered QR code token")
-
-    restaurant_id = qr.get("restaurant_id")
-    table_id = qr.get("table_id")
-    qr_version = qr.get("qr_version")
-    if not restaurant_id or not table_id or not qr_version:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing required claims in QR token")
-
-    table = (
-        db.query(Table)
-        .join(Restaurant, Restaurant.id == Table.restaurant_id)
-        .filter(
-            Table.id == table_id,
-            Table.restaurant_id == restaurant_id,
-            Table.is_active.is_(True),
-            Restaurant.is_active.is_(True),
-        )
-        .first()
-    )
-    if table is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Table not found or inactive")
-    if table.qr_code_token != qr_version:
-        raise HTTPException(
-            status_code=status.HTTP_410_GONE,
-            detail="This QR code is no longer valid. Please ask restaurant staff for an updated QR code.",
-        )
+    table = resolve_active_table_from_qr_token(db, payload.qr_token)
 
     session = (
         db.query(TableSession)

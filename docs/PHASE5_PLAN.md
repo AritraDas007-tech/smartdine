@@ -238,21 +238,17 @@ d:\smartdine\.venv\Scripts\pytest.exe -v
 ## 16. Assumptions
 
 - Phases 1–4 (Auth, RBAC, Admin Menu/Tables, Customer Ordering) are completed and seeded with `spice-garden` restaurant, staff accounts (`chef@spicegarden.com`, `manager@spicegarden.com`, etc.), tables, and menu items.
-- Backend runs on `http://127.0.0.1:8000` and frontend is served on `http://localhost:8080` via `python -m http.server 8080 --directory frontend`.
+- Backend and static frontend are served together from a single FastAPI server on `http://127.0.0.1:8000`.
 - Until WebSockets are introduced, 10-second polling provides sufficient near-real-time synchronization for the Kitchen Display.
 
 ---
 
 ## 17. Deployment Notes
 
-1. **Start Backend**:
+1. **Start SmartDine AI (Single Server)**:
    ```powershell
    cd d:\smartdine\backend
-   d:\smartdine\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
+   d:\smartdine\.venv\Scripts\uvicorn.exe app.main:app --reload
    ```
-2. **Start Frontend**:
-   ```powershell
-   python -m http.server 8080 --directory d:\smartdine\frontend
-   ```
-3. **Access KDS**: Open `http://localhost:8080/admin/login.html` and sign in as Chef (`chef@spicegarden.com`) or Manager (`manager@spicegarden.com`).
-4. **No New Dependencies or Migrations**: Existing `.venv` packages and database schema require no additional installs or `alembic upgrade` steps.
+2. **Access KDS**: Open `http://127.0.0.1:8000/` (redirects to `/admin/login.html`) and sign in as Chef (`chef@spicegarden.com`) or Manager (`manager@spicegarden.com`).
+3. **No New Dependencies or Migrations**: Existing `.venv` packages and database schema require no additional installs or `alembic upgrade` steps.

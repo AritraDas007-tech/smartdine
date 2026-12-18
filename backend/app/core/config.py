@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -23,12 +22,6 @@ class Settings(BaseSettings):
             return f"sqlite:///{db_path}"
         return v
 
-    # CORS origins allowed to access the backend API
-    CORS_ORIGINS: Union[List[str], str] = [
-        "http://localhost:8080",
-        "http://127.0.0.1:8080",
-    ]
-
     # JWT Authentication settings
     JWT_SECRET_KEY: str = "smartdine-dev-secret-key-change-in-production-2026-minimum-32-chars"
     JWT_ALGORITHM: str = "HS256"
@@ -39,22 +32,13 @@ class Settings(BaseSettings):
     SESSION_TIMEOUT_HOURS: int = 3
     RATE_LIMIT_PER_MIN: int = 30
 
-    # File uploads and frontend URL
+    # File uploads and optional public base URL for QR codes (empty = same-origin /customer/?t=...)
     UPLOAD_DIR: str = str(Path(__file__).resolve().parents[2] / "uploads")
     MAX_UPLOAD_SIZE_MB: int = 2
-    FRONTEND_URL: str = "http://localhost:8080"
-
-    @field_validator("CORS_ORIGINS", mode="before")
-    @classmethod
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> List[str]:
-        if isinstance(v, str) and not v.startswith("["):
-            return [i.strip() for i in v.split(",") if i.strip()]
-        elif isinstance(v, list):
-            return v
-        return ["http://localhost:8080", "http://127.0.0.1:8080"]
+    FRONTEND_BASE_URL: str = ""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(Path(__file__).resolve().parents[3] / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore"
     )

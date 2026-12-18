@@ -30,6 +30,11 @@ def restaurant_orders_endpoint(
 
 
 app.include_router(test_router)
+# Ensure catch-all static frontend mount remains last in router order
+for _i, _r in enumerate(list(app.router.routes)):
+    if getattr(_r, "name", None) == "frontend":
+        app.router.routes.append(app.router.routes.pop(_i))
+        break
 
 
 @pytest.fixture(scope="module")

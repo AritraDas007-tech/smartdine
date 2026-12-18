@@ -22,7 +22,7 @@ smartdine/
 │   │   ├── models/
 │   │   │   └── menu.py                        # Add gst_rate: Numeric(5, 2) default 5.00
 │   │   ├── core/
-│   │   │   ├── config.py                      # Add UPLOAD_DIR, MAX_UPLOAD_SIZE_MB, FRONTEND_URL
+│   │   │   ├── config.py                      # Add UPLOAD_DIR, MAX_UPLOAD_SIZE_MB, FRONTEND_BASE_URL
 │   │   │   └── qr.py                          # QR generation & token signing/verification logic
 │   │   ├── schemas/
 │   │   │   ├── category.py                    # CategoryCreate, CategoryUpdate, CategoryRead
@@ -56,10 +56,11 @@ smartdine/
 ## 2. Token Signing & QR Code Architecture
 
 ### A. Signed QR Code Token Design
-Each table QR encodes a complete customer entry URL:
+Each table QR encodes a customer entry URL using `FRONTEND_BASE_URL` (optional; defaults to same-origin):
 ```text
-http://localhost:8080/customer/index.html?t=<signed_token>
+/customer/?t=<table_token>
 ```
+(Or `{FRONTEND_BASE_URL}/customer/?t=<table_token>` when `FRONTEND_BASE_URL` is configured in `.env`.)
 
 #### Cryptographic Token Structure:
 - Signed using `pyjwt` with `JWT_SECRET_KEY` and algorithm `HS256`.

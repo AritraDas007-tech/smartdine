@@ -25,13 +25,13 @@ WRITE_ROLES = [UserRole.owner, UserRole.manager]
 
 
 def enrich_table_read(table: Table) -> TableRead:
-    """Helper to attach signed QR token and URLs to a TableRead schema."""
+    """Helper to attach signed QR token and short table QR URL to a TableRead schema."""
     token = generate_table_qr_token(
         restaurant_id=table.restaurant_id,
         table_id=table.id,
         qr_version=table.qr_code_token
     )
-    customer_url = build_customer_table_url(token)
+    customer_url = build_customer_table_url(table.qr_code_token)
     download_url = f"/admin/tables/{table.id}/qr"
 
     return TableRead(
@@ -218,12 +218,7 @@ def download_table_qr(
     if not table:
         raise HTTPException(status_code=404, detail="Table not found")
 
-    token = generate_table_qr_token(
-        restaurant_id=table.restaurant_id,
-        table_id=table.id,
-        qr_version=table.qr_code_token
-    )
-    customer_url = build_customer_table_url(token)
+    customer_url = build_customer_table_url(table.qr_code_token)
     png_bytes = generate_qr_code_png_bytes(customer_url)
 
     headers = {

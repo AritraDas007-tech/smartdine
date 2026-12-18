@@ -32,7 +32,8 @@ def test_table_crud_and_qr_generation(auth_tokens):
     table_id = table_data["id"]
     assert table_data["table_number"] == test_tbl_num
     assert "qr_token" in table_data
-    assert "t=" in table_data["qr_customer_url"]
+    assert "/customer/?t=" in table_data["qr_customer_url"]
+    assert "localhost:8080" not in table_data["qr_customer_url"]
 
     # 2. Download QR Code PNG
     qr_resp = client.get(f"/admin/tables/{table_id}/qr", headers=headers)

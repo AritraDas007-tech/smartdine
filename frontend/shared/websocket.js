@@ -4,7 +4,8 @@
  * heartbeat pings, event subscription/dispatch, and graceful error/disconnect handling.
  */
 
-const DEFAULT_WS_BASE_URL = 'ws://127.0.0.1:8000';
+const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+const DEFAULT_WS_BASE_URL = `${wsProtocol}//${window.location.host}`;
 const DEFAULT_HEARTBEAT_MS = 25000;
 const BASE_RECONNECT_DELAY_MS = 1000;
 const MAX_RECONNECT_DELAY_MS = 30000;

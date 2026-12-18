@@ -353,3 +353,20 @@ def test_cancel_rejected_after_kitchen_accepts(ctx):
     resp = client.delete(f"/public/orders/{order_id}", headers=_auth(token))
     assert resp.status_code == 400
 
+
+def test_short_table_token_resolves_and_creates_session(ctx):
+    db = SessionLocal()
+    try:
+        table = db.get(Table, ctx["table_id"])
+        short_token = table.qr_code_token
+    finally:
+        db.close()
+
+    resolve_resp = client.get(f"/public/resolve-table?t={short_token}")
+    assert resolve_resp.status_code == 200
+    assert resolve_resp.json()["table_id"] == ctx["table_id"]
+
+    sess_resp = client.post("/public/sessions", json={"qr_token": short_token})
+    assert sess_resp.status_code == 200
+    assert sess_resp.json()["session_token"]
+

@@ -15,7 +15,7 @@ Customer scans -> menu opens linked to the table -> orders -> kitchen sees it li
 - Realtime: FastAPI WebSockets
 - Auth: JWT (access + refresh), role-based access control
 - Payments: Razorpay (Checkout.js script from Razorpay CDN)
-- Deployment: Local Python servers (FastAPI Uvicorn + Python http.server for frontend)
+- Deployment: Single FastAPI server (Uvicorn serving API, WebSockets, and static frontend)
 
 ## Frontend rules
 - Keep code simple, well commented, and beginner-friendly.

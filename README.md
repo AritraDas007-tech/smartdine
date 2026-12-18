@@ -9,7 +9,7 @@ QR-based restaurant ordering and management system. Customers scan a table-linke
 - **Frontend**: Plain HTML5, CSS3, vanilla JavaScript (ES6+). No frameworks, no build tools, no npm.
 - **Backend**: Python FastAPI with Pydantic v2, SQLAlchemy, and Uvicorn.
 - **Database**: SQLite for local development (`sqlite:///./smartdine.db`), switchable to MySQL 8 for production via `DATABASE_URL` in `.env`.
-- **Static Server**: Python built-in `http.server`.
+- **Deployment**: Single FastAPI server (Uvicorn serving both API/WebSockets and static frontend).
 
 ---
 
@@ -102,45 +102,34 @@ $env:PYTHONPATH = "backend"
 pytest backend\tests -v
 ```
 
-### 6. Start Backend API Server
+### 6. Start SmartDine AI (Single Server)
 
-Run the FastAPI application with Uvicorn on port **8000**:
-
-```powershell
-python -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
-```
-
-- API Base URL: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- Health Check: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
-- Interactive Swagger Docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- Auth Endpoints: `POST /auth/login`, `POST /auth/refresh`, `GET /auth/me`
-- Categories Endpoints: `GET/POST /admin/categories`, `GET/PUT/DELETE /admin/categories/{id}`
-- Menu Items Endpoints: `GET/POST /admin/menu-items`, `GET/PUT/DELETE /admin/menu-items/{id}`, `PATCH /admin/menu-items/{id}/availability`, `POST /admin/menu-items/{id}/image`
-- Modifiers Endpoints: `GET/POST /admin/menu-items/{id}/modifiers`, `PUT/DELETE /admin/modifiers/{id}`
-- Tables & QR Endpoints: `GET/POST /admin/tables`, `GET/PUT/DELETE /admin/tables/{id}`, `GET /admin/tables/{id}/qr`, `POST /admin/tables/{id}/regenerate-qr`
-- Public Resolver: `GET /public/resolve-table?t=<signed_token>`
-- Uploaded Images: `GET /uploads/{filename}`
-
-### 7. Start Frontend Server
-
-Open a **second PowerShell window**, navigate to `d:\smartdine`, and run:
+Run the FastAPI application with Uvicorn (serves both the API/WebSockets and the static frontend):
 
 ```powershell
-python -m http.server 8080 --directory frontend
+cd d:\smartdine\backend
+..\.venv\Scripts\uvicorn.exe app.main:app --reload
 ```
 
-### 8. View Admin & Customer Pages
+Or from `d:\smartdine`:
 
-- **Admin Login**: [http://localhost:8080/admin/login.html](http://localhost:8080/admin/login.html)
-- **Admin Dashboard**: [http://localhost:8080/admin/dashboard.html](http://localhost:8080/admin/dashboard.html)
-- **Menu Management**: [http://localhost:8080/admin/menu.html](http://localhost:8080/admin/menu.html)
-- **Tables & Printable QR Codes**: [http://localhost:8080/admin/tables.html](http://localhost:8080/admin/tables.html)
-- **Customer Health Page**: [http://localhost:8080/customer/index.html](http://localhost:8080/customer/index.html)
+```powershell
+.\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --reload
+```
 
-Open your browser and navigate to:
-[http://localhost:8080/customer/index.html](http://localhost:8080/customer/index.html)
+- **Root (redirects to Admin Login)**: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+- **Admin Login**: [http://127.0.0.1:8000/admin/login.html](http://127.0.0.1:8000/admin/login.html)
+- **Admin Dashboard**: [http://127.0.0.1:8000/admin/dashboard.html](http://127.0.0.1:8000/admin/dashboard.html)
+- **Menu Management**: [http://127.0.0.1:8000/admin/menu.html](http://127.0.0.1:8000/admin/menu.html)
+- **Tables & Printable QR Codes**: [http://127.0.0.1:8000/admin/tables.html](http://127.0.0.1:8000/admin/tables.html)
+- **Kitchen Display**: [http://127.0.0.1:8000/kitchen/index.html](http://127.0.0.1:8000/kitchen/index.html)
+- **Waiter Portal**: [http://127.0.0.1:8000/waiter/index.html](http://127.0.0.1:8000/waiter/index.html)
+- **Customer Portal**: [http://127.0.0.1:8000/customer/](http://127.0.0.1:8000/customer/)
+- **Health Check**: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
+- **Interactive Swagger Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **Uploaded Images**: `GET /uploads/{filename}`
 
-The page will immediately fetch `/health` from the backend at `http://127.0.0.1:8000/health` and display:
+Open [http://127.0.0.1:8000/customer/](http://127.0.0.1:8000/customer/) to check backend connectivity (the page fetches `/health` on the same origin and displays):
 - **API Status**: `ok` (green badge)
 - **Database**: `connected` (green badge)
 - **Service Name**: `SmartDine AI`
