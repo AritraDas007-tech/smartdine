@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Menu</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+  <header class="cust-header">
+    <div class="cust-header-inner">
+      <div>
+        <div id="restaurant-name" class="brand-title">🍽️ Menu</div>
+        <div class="table-sub">Table <strong id="table-number">-</strong></div>
+      </div>
+      <a href="track.html" class="btn btn-outline btn-sm">My Orders</a>
+    </div>
+
+    <div class="menu-controls">
+      <div class="search-wrap">
+        <label for="menu-search" class="sr-only">Search dishes</label>
+        <input id="menu-search" type="search" class="form-control" placeholder="Search dishes..." autocomplete="off">
+      </div>
+      <label class="veg-toggle">
+        <input id="veg-only" type="checkbox">
+        <span>Veg Only</span>
+      </label>
+    </div>
+
+    <nav id="category-tabs" class="category-tabs" aria-label="Menu categories"></nav>
+  </header>
+
+  <main class="container menu-main">
+    <div id="menu-error" class="error-banner" role="alert" hidden></div>
+
+    <div id="menu-loading" class="loading-box" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading menu...</span>
+    </div>
+
+    <div id="menu-empty" class="card empty-state" hidden>
+      <p>No dishes match your search or filter.</p>
+    </div>
+
+    <section id="menu-list" class="menu-grid" aria-label="Menu items"></section>
+  </main>
+
+  <!-- Floating Cart Bar -->
+  <div id="cart-bar" class="cart-bar" hidden>
+    <div class="cart-bar-inner">
+      <div class="cart-bar-info">
+        <span id="cart-count">0 items</span>
+        <strong id="cart-subtotal">₹0.00</strong>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-cart-link">View Cart &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Item Detail Bottom Sheet / Modal -->
+  <div id="item-modal" class="modal-overlay" hidden>
+    <div class="modal-content sheet-content" role="dialog" aria-modal="true" aria-labelledby="modal-item-name">
+      <div class="modal-header">
+        <h2 id="modal-item-name">Dish Details</h2>
+        <button type="button" class="modal-close-btn" data-close="item-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <p id="modal-item-desc" class="modal-desc"></p>
+      <div class="modal-price-meta">
+        <span id="modal-item-price" class="item-price">₹0.00</span>
+        <span id="modal-item-gst" class="gst-note"></span>
+      </div>
+
+      <div id="modal-modifiers" class="modifiers-container"></div>
+
+      <div class="qty-row">
+        <span class="qty-label">Quantity</span>
+        <div class="qty-controls">
+          <button id="qty-minus" type="button" class="btn btn-outline btn-qty" aria-label="Decrease quantity">-</button>
+          <span id="qty-value" class="qty-value">1</span>
+          <button id="qty-plus" type="button" class="btn btn-outline btn-qty" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close="item-modal">Cancel</button>
+        <button id="btn-add-to-cart" type="button" class="btn btn-primary">Add to Cart • ₹0.00</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="menu.js"></script>
+</body>
+</html>

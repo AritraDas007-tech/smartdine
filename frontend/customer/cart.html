@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Cart</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <header class="cust-header">
+    <div class="cust-header-inner">
+      <a href="menu.html" class="btn btn-outline btn-sm">&larr; Menu</a>
+      <div class="brand-title">🛒 Your Cart</div>
+      <a href="track.html" class="btn btn-outline btn-sm">Orders</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="cart-error" class="error-banner" role="alert" hidden></div>
+
+    <div id="cart-empty" class="card empty-state" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Add delicious dishes from the menu to get started.</p>
+      <a href="menu.html" class="btn btn-primary btn-inline">Browse Menu</a>
+    </div>
+
+    <div id="cart-content" hidden>
+      <section id="cart-items" class="card cart-items-list" aria-label="Cart items"></section>
+
+      <section class="card">
+        <label for="special-notes" class="form-label">Special Instructions (Optional)</label>
+        <textarea id="special-notes" class="form-control" rows="2" maxlength="500" placeholder="E.g. less spicy, no onions..."></textarea>
+      </section>
+
+      <section class="card summary-card" aria-label="Price summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated GST</span>
+          <span id="summary-gst">₹0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <strong id="summary-total">₹0.00</strong>
+        </div>
+
+        <button id="btn-place-order" type="button" class="btn btn-primary btn-place">Place Order</button>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="cart.js"></script>
+</body>
+</html>

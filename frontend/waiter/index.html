@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Waiter Portal</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="waiter.css">
+</head>
+<body>
+  <header class="waiter-header">
+    <div class="waiter-header-top">
+      <div class="brand-title">
+        <span>🛎️</span> SmartDine Waiter
+      </div>
+      <div class="waiter-user-controls">
+        <span id="ws-status-pill" class="ws-pill ws-connecting">Connecting...</span>
+        <span id="user-display-name" class="user-name">Loading...</span>
+        <span id="user-role-badge" class="badge badge-success">Waiter</span>
+        <a id="dashboard-link" href="/admin/dashboard.html" class="btn btn-outline btn-sm" hidden>Dashboard</a>
+        <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="waiter-main">
+    <div id="waiter-error" class="error-banner" role="alert" hidden></div>
+
+    <!-- Dashboard Summary Cards -->
+    <section class="stats-grid" aria-label="Waiter Summary Metrics">
+      <article class="stat-card stat-ready">
+        <span class="stat-label">Ready Orders</span>
+        <strong id="stat-ready-orders" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-occupied">
+        <span class="stat-label">Occupied Tables</span>
+        <strong id="stat-occupied-tables" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-bills">
+        <span class="stat-label">Pending Bills</span>
+        <strong id="stat-pending-bills" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-served">
+        <span class="stat-label">Orders Served Today</span>
+        <strong id="stat-served-today" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="waiter-section" aria-labelledby="orders-heading">
+      <div class="section-header">
+        <h1 id="orders-heading">Service Orders</h1>
+      </div>
+
+      <div class="waiter-controls">
+        <div class="search-box">
+          <label for="order-search" class="sr-only">Search by order number or table number</label>
+          <input
+            id="order-search"
+            type="search"
+            class="control-input"
+            placeholder="Search order # or table #..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-row">
+          <div class="status-filter-group" role="group" aria-label="Filter orders by status">
+            <button type="button" class="filter-chip active" data-status-filter="READY">Ready</button>
+            <button type="button" class="filter-chip" data-status-filter="SERVED">Served</button>
+            <button type="button" class="filter-chip" data-status-filter="ALL">All</button>
+          </div>
+
+          <div class="table-filter-box">
+            <label for="table-filter" class="sr-only">Filter by table number</label>
+            <select id="table-filter" class="control-select">
+              <option value="">All Tables</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="orders-loading" class="loading-banner" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading orders...</span>
+      </div>
+
+      <div id="orders-empty" class="empty-state card" hidden>
+        <p>No orders match the selected filters.</p>
+      </div>
+
+      <div id="orders-grid" class="orders-grid"></div>
+    </section>
+
+    <!-- Tables Section -->
+    <section class="waiter-section" aria-labelledby="tables-heading">
+      <div class="section-header">
+        <h2 id="tables-heading">Dining Tables</h2>
+      </div>
+
+      <div id="tables-loading" class="loading-banner" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading tables...</span>
+      </div>
+
+      <div id="tables-empty" class="empty-state card" hidden>
+        <p>No active tables configured.</p>
+      </div>
+
+      <div id="tables-grid" class="tables-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="waiter.js"></script>
+</body>
+</html>

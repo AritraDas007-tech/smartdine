@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Table Management & QR Codes</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="tables.css">
+</head>
+<body>
+  <nav class="admin-navbar no-print">
+    <div class="brand-title">
+      <span>🍽️</span> SmartDine AI
+    </div>
+    <div class="admin-nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="menu.html">Menu</a>
+      <a href="tables.html" class="active">Tables</a>
+      <a href="/kitchen/index.html">Kitchen <span class="nav-badge">Coming soon</span></a>
+      <a href="/waiter/index.html">Waiter <span class="nav-badge">Coming soon</span></a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">-</span>
+      <span id="user-role-badge" class="badge badge-success">-</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="tables-container">
+    <div class="tables-header no-print">
+      <div>
+        <h1 class="page-title">Dining Tables & QR Codes</h1>
+        <p class="subtitle">Generate, download, and print table-linked QR codes for contactless ordering.</p>
+      </div>
+      <div class="tables-top-actions">
+        <button id="btn-print-all" class="btn btn-secondary" type="button">🖨️ Print All QR Codes</button>
+        <button id="btn-add-table" class="btn btn-primary" type="button">+ Add Table</button>
+      </div>
+    </div>
+
+    <!-- Screen view table cards -->
+    <div id="tables-grid" class="tables-grid no-print">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Print Layout (Visible ONLY when printing) -->
+    <div id="print-area" class="print-area">
+      <!-- Printable QR Cards populated by JS -->
+    </div>
+  </main>
+
+  <!-- Add/Edit Table Modal -->
+  <div id="table-modal" class="modal-overlay no-print" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="table-modal-title">Add Table</h3>
+        <button type="button" class="modal-close-btn" data-close="table-modal">&times;</button>
+      </div>
+      <form id="table-form">
+        <input type="hidden" id="table-id">
+        <div class="form-group">
+          <label class="form-label" for="table-number">Table Identifier / Number</label>
+          <input type="text" id="table-number" class="form-control" required placeholder="e.g. T6 or Outdoor-1">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="table-capacity">Guest Capacity</label>
+          <input type="number" id="table-capacity" class="form-control" value="4" min="1" max="50" required>
+        </div>
+        <div class="form-group" id="status-group" hidden>
+          <label class="form-label" for="table-status">Status</label>
+          <select id="table-status" class="form-control">
+            <option value="available">Available</option>
+            <option value="occupied">Occupied</option>
+            <option value="reserved">Reserved</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="table-modal">Cancel</button>
+          <button id="btn-save-table" type="submit" class="btn btn-primary">Save Table</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="tables.js"></script>
+</body>
+</html>

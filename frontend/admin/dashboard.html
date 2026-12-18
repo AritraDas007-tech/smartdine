@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Admin Dashboard</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="brand-title">
+      <span>🍽️</span> SmartDine AI
+    </div>
+    <div class="admin-nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="menu.html">Menu</a>
+      <a href="tables.html">Tables</a>
+      <a href="/kitchen/index.html">Kitchen <span class="nav-badge">Coming soon</span></a>
+      <a href="/waiter/index.html">Waiter <span class="nav-badge">Coming soon</span></a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">Loading...</span>
+      <span id="user-role-badge" class="badge badge-success">Admin</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container dashboard-container">
+    <section class="welcome-banner">
+      <h1 class="dashboard-greeting">Welcome back, <span id="greeting-name">Staff</span>!</h1>
+      <p class="dashboard-subtext">Manage restaurant menus, tables, and dining operations.</p>
+    </section>
+
+    <div class="quick-nav-grid">
+      <a href="menu.html" class="nav-card">
+        <div class="card-icon">📋</div>
+        <div class="card-info">
+          <h2>Menu Management</h2>
+          <p>Manage categories, dishes, prices, and availability.</p>
+        </div>
+      </a>
+
+      <a href="tables.html" class="nav-card">
+        <div class="card-icon">🪑</div>
+        <div class="card-info">
+          <h2>Table Management</h2>
+          <p>Manage tables, view QR codes, download, and print.</p>
+        </div>
+      </a>
+
+      <a href="/kitchen/index.html" class="nav-card">
+        <div class="card-icon">👨‍🍳</div>
+        <div class="card-info">
+          <h2>Kitchen Display System <span class="nav-badge">Coming soon</span></h2>
+          <p>Live order queue and preparation statuses.</p>
+        </div>
+      </a>
+
+      <a href="/waiter/index.html" class="nav-card">
+        <div class="card-icon">🛎️</div>
+        <div class="card-info">
+          <h2>Waiter Dashboard <span class="nav-badge">Coming soon</span></h2>
+          <p>Ready-to-serve alerts and table assignments.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

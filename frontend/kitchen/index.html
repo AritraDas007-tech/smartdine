@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Kitchen Display System</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+  <header class="kitchen-header">
+    <div class="kitchen-header-top">
+      <div class="brand-title">
+        <span>👨‍🍳</span> SmartDine Kitchen
+      </div>
+      <div class="kitchen-user-controls">
+        <span id="user-display-name" class="user-name">Loading...</span>
+        <span id="user-role-badge" class="badge badge-pending">Chef</span>
+        <a id="dashboard-link" href="/admin/dashboard.html" class="btn btn-outline btn-sm" hidden>Dashboard</a>
+        <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+
+    <div class="kitchen-controls">
+      <div class="search-box">
+        <label for="order-search" class="sr-only">Search orders</label>
+        <input
+          id="order-search"
+          type="search"
+          class="search-input"
+          placeholder="Search order #, table, or dish..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="status-filter-group" role="group" aria-label="Filter by order status">
+        <button type="button" class="filter-chip active" data-status-filter="ALL">All Active</button>
+        <button type="button" class="filter-chip" data-status-filter="PLACED">Pending</button>
+        <button type="button" class="filter-chip" data-status-filter="ACCEPTED">Accepted</button>
+        <button type="button" class="filter-chip" data-status-filter="PREPARING">Preparing</button>
+        <button type="button" class="filter-chip" data-status-filter="READY">Ready</button>
+      </div>
+    </div>
+
+    <div class="kitchen-toolbar">
+      <div class="sync-info">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Auto-refresh: 10s</span>
+        <span class="separator">•</span>
+        <span>Sorted: <strong>Oldest first</strong></span>
+        <span class="separator">•</span>
+        <span>Updated: <strong id="last-updated">-</strong></span>
+      </div>
+      <button id="btn-refresh" class="btn btn-primary btn-sm" type="button">Refresh Now</button>
+    </div>
+  </header>
+
+  <main class="kitchen-main">
+    <div id="kitchen-error" class="error-banner" role="alert" hidden></div>
+
+    <section id="kitchen-skeleton" class="kitchen-board" aria-label="Loading orders" hidden>
+      <div class="kitchen-column skeleton-column">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div class="kitchen-column skeleton-column">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div class="kitchen-column skeleton-column">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <div class="kitchen-column skeleton-column">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <div id="kitchen-empty-global" class="empty-global card" hidden>
+      <div class="empty-icon">🍽️</div>
+      <h2>No matching orders</h2>
+      <p>Try clearing your search query or switching the status filter.</p>
+      <button id="btn-clear-filters" class="btn btn-outline btn-sm" type="button">Reset Filters</button>
+    </div>
+
+    <section id="kitchen-board" class="kitchen-board" aria-label="Kitchen Order Columns">
+      <!-- Pending Orders (PLACED) -->
+      <div class="kitchen-column col-placed" data-column-status="PLACED">
+        <div class="column-header">
+          <h2>Pending Orders</h2>
+          <span id="count-placed" class="count-badge">0</span>
+        </div>
+        <div id="list-placed" class="order-list"></div>
+      </div>
+
+      <!-- Accepted Orders (ACCEPTED) -->
+      <div class="kitchen-column col-accepted" data-column-status="ACCEPTED">
+        <div class="column-header">
+          <h2>Accepted Orders</h2>
+          <span id="count-accepted" class="count-badge">0</span>
+        </div>
+        <div id="list-accepted" class="order-list"></div>
+      </div>
+
+      <!-- Preparing Orders (PREPARING) -->
+      <div class="kitchen-column col-preparing" data-column-status="PREPARING">
+        <div class="column-header">
+          <h2>Preparing Orders</h2>
+          <span id="count-preparing" class="count-badge">0</span>
+        </div>
+        <div id="list-preparing" class="order-list"></div>
+      </div>
+
+      <!-- Ready Orders (READY) -->
+      <div class="kitchen-column col-ready" data-column-status="READY">
+        <div class="column-header">
+          <h2>Ready Orders</h2>
+          <span id="count-ready" class="count-badge">0</span>
+        </div>
+        <div id="list-ready" class="order-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="kitchen.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Welcome</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-title">
+      <span>🍽️</span> SmartDine AI
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- QR Session Resolution Card -->
+    <section id="session-card" class="card" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" class="page-title">Welcome to SmartDine</h1>
+      <p id="welcome-subtitle" class="subtitle">Checking your table QR code...</p>
+
+      <div id="session-loading" class="loading-box" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Starting your table session...</span>
+      </div>
+
+      <div id="session-info" class="session-box" hidden>
+        <div class="session-restaurant" id="session-restaurant">-</div>
+        <div class="session-table">Table <strong id="session-table">-</strong></div>
+        <div class="session-actions">
+          <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+          <a href="track.html" class="btn btn-outline">Track Orders</a>
+        </div>
+      </div>
+
+      <div id="session-error" class="error-banner" role="alert" hidden></div>
+
+      <div id="no-qr-guide" class="guide-box" hidden>
+        <p>Scan the QR code on your dining table to open the menu and place an order.</p>
+      </div>
+    </section>
+
+    <!-- System Health Card (Phase 1 diagnostic preserved) -->
+    <section id="health-card" class="card" aria-labelledby="status-title">
+      <h2 id="status-title" class="section-title">Backend Connectivity</h2>
+      <div class="status-box">
+        <div class="status-row">
+          <span class="label">API Status:</span>
+          <span id="api-status" class="badge badge-pending">Connecting...</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Database:</span>
+          <span id="db-status" class="badge badge-pending">Unknown</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Service Name:</span>
+          <span id="service-name" class="value">-</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Environment:</span>
+          <span id="service-env" class="value">-</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Last Checked:</span>
+          <span id="last-checked" class="value">-</span>
+        </div>
+      </div>
+
+      <div id="error-message" class="error-banner" hidden></div>
+
+      <div class="actions">
+        <button id="btn-refresh" class="btn btn-outline" type="button">Check Connection Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

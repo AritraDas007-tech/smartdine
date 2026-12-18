@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Menu Management</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="brand-title">
+      <span>🍽️</span> SmartDine AI
+    </div>
+    <div class="admin-nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="tables.html">Tables</a>
+      <a href="/kitchen/index.html">Kitchen <span class="nav-badge">Coming soon</span></a>
+      <a href="/waiter/index.html">Waiter <span class="nav-badge">Coming soon</span></a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">-</span>
+      <span id="user-role-badge" class="badge badge-success">-</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="menu-container">
+    <div class="menu-layout">
+      <!-- Categories Sidebar -->
+      <aside class="categories-panel">
+        <div class="panel-header">
+          <h2>Categories</h2>
+          <button id="btn-add-category" class="btn btn-primary btn-sm" type="button">+ Add</button>
+        </div>
+        <div id="categories-list" class="categories-list">
+          <!-- Dynamically populated -->
+        </div>
+      </aside>
+
+      <!-- Menu Items Section -->
+      <section class="items-panel">
+        <div class="items-header">
+          <div>
+            <h1 class="page-title">Dishes & Menu Items</h1>
+            <p class="subtitle">Manage items, pricing, availability toggles, and modifiers.</p>
+          </div>
+          <button id="btn-add-item" class="btn btn-primary" type="button">+ Add New Dish</button>
+        </div>
+
+        <div class="filters-bar">
+          <input
+            type="text"
+            id="search-input"
+            class="form-control filter-input"
+            placeholder="Search dish by name..."
+          >
+          <select id="filter-category" class="form-control filter-select">
+            <option value="">All Categories</option>
+          </select>
+          <select id="filter-availability" class="form-control filter-select">
+            <option value="">All Availability</option>
+            <option value="true">Available</option>
+            <option value="false">Out of Stock</option>
+          </select>
+        </div>
+
+        <div id="items-grid" class="items-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Category Modal -->
+  <div id="category-modal" class="modal-overlay" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="category-modal-title">Add Category</h3>
+        <button type="button" class="modal-close-btn" data-close="category-modal">&times;</button>
+      </div>
+      <form id="category-form">
+        <input type="hidden" id="category-id">
+        <div class="form-group">
+          <label class="form-label" for="category-name">Category Name</label>
+          <input type="text" id="category-name" class="form-control" required placeholder="e.g. Desserts">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="category-desc">Description</label>
+          <textarea id="category-desc" class="form-control" rows="2" placeholder="Optional description"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="category-order">Display Order</label>
+          <input type="number" id="category-order" class="form-control" value="0">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="category-modal">Cancel</button>
+          <button id="btn-save-category" type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Menu Item Modal -->
+  <div id="item-modal" class="modal-overlay" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="item-modal-title">Add Menu Item</h3>
+        <button type="button" class="modal-close-btn" data-close="item-modal">&times;</button>
+      </div>
+      <form id="item-form">
+        <input type="hidden" id="item-id">
+        <div class="form-group">
+          <label class="form-label" for="item-category">Category</label>
+          <select id="item-category" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-name">Dish Name</label>
+          <input type="text" id="item-name" class="form-control" required placeholder="e.g. Paneer Tikka">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-desc">Description</label>
+          <textarea id="item-desc" class="form-control" rows="2" placeholder="Ingredients and details"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="item-price">Price (₹)</label>
+            <input type="number" id="item-price" class="form-control" step="0.50" min="0" required placeholder="240.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="item-prep">Prep Time (min)</label>
+            <input type="number" id="item-prep" class="form-control" value="15" min="1">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="item-gst">GST Rate (%)</label>
+            <input type="number" id="item-gst" class="form-control" value="5.00" step="0.5" min="0">
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="item-veg" checked> Vegetarian
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="item-modal">Cancel</button>
+          <button id="btn-save-item" type="submit" class="btn btn-primary">Save Dish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Image Upload Modal -->
+  <div id="image-modal" class="modal-overlay" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Upload Dish Image</h3>
+        <button type="button" class="modal-close-btn" data-close="image-modal">&times;</button>
+      </div>
+      <form id="image-form">
+        <input type="hidden" id="upload-item-id">
+        <div class="form-group">
+          <label class="form-label" for="item-image-file">Select Image (JPG, PNG, WebP, max 2 MB)</label>
+          <input type="file" id="item-image-file" class="form-control" accept="image/jpeg,image/png,image/webp" required>
+        </div>
+        <div id="image-preview-container" class="image-preview-container" hidden>
+          <img id="image-preview" src="" alt="Preview">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="image-modal">Cancel</button>
+          <button id="btn-upload-image" type="submit" class="btn btn-primary">Upload & Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modifiers Modal -->
+  <div id="modifiers-modal" class="modal-overlay" hidden>
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="modifiers-modal-title">Customizations & Modifiers</h3>
+        <button type="button" class="modal-close-btn" data-close="modifiers-modal">&times;</button>
+      </div>
+      <div class="modifiers-wrapper">
+        <div class="modifiers-list-section">
+          <h4>Current Modifiers</h4>
+          <div id="modifiers-list" class="modifiers-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+        <div class="modifiers-add-section">
+          <h4>Add New Modifier</h4>
+          <form id="modifier-form">
+            <input type="hidden" id="mod-item-id">
+            <div class="form-group">
+              <label class="form-label" for="mod-group">Group Name</label>
+              <input type="text" id="mod-group" class="form-control" placeholder="e.g. Size, Add-on" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mod-name">Modifier Name</label>
+              <input type="text" id="mod-name" class="form-control" placeholder="e.g. Extra Cheese" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mod-price">Price Delta (₹)</label>
+              <input type="number" id="mod-price" class="form-control" step="0.50" min="0" value="0.00" required>
+            </div>
+            <button id="btn-save-modifier" type="submit" class="btn btn-primary btn-sm">Add Modifier</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="menu.js"></script>
+</body>
+</html>

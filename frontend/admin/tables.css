@@ -1,0 +1,165 @@
+.tables-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.tables-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tables-top-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.table-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.table-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.table-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.table-number-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.qr-preview-wrap {
+  background-color: #ffffff;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+}
+
+.qr-img {
+  width: 160px;
+  height: 160px;
+  display: block;
+}
+
+.table-capacity-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.table-card-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+/* ---------------- PRINT STYLES ---------------- */
+.print-area {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .tables-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-area {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5cm !important;
+    padding: 1cm !important;
+  }
+
+  .print-qr-card {
+    border: 2px dashed #000000 !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    text-align: center !important;
+    page-break-inside: avoid !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .print-brand {
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 0.25rem !important;
+    text-transform: uppercase !important;
+  }
+
+  .print-table-num {
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    margin-bottom: 0.75rem !important;
+    letter-spacing: 1px !important;
+  }
+
+  .print-qr-img {
+    width: 200px !important;
+    height: 200px !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .print-instructions {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+  }
+
+  .print-subtext {
+    font-size: 0.75rem !important;
+    color: #555555 !important;
+  }
+}

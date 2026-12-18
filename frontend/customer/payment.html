@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Bill &amp; Payment</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <header class="cust-header">
+    <div class="cust-header-inner">
+      <a href="track.html" class="btn btn-outline btn-sm">&larr; Orders</a>
+      <div class="brand-title">💳 Bill Summary</div>
+      <a href="menu.html" class="btn btn-outline btn-sm">Menu</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="payment-error" class="error-banner" role="alert" hidden></div>
+
+    <section class="card" aria-labelledby="bill-heading">
+      <h1 id="bill-heading" class="bill-title">Table Bill</h1>
+      <p id="bill-table-info" class="bill-sub">Loading session...</p>
+
+      <div id="bill-orders" class="bill-orders"></div>
+
+      <div class="bill-total-row">
+        <span>Grand Total (incl. GST)</span>
+        <strong id="bill-grand-total">₹0.00</strong>
+      </div>
+    </section>
+
+    <section class="card notice-card">
+      <h2>Online Payment</h2>
+      <p>Razorpay online checkout and digital GST invoices will be enabled in Phase 8. Please ask your waiter for the bill or pay at the counter.</p>
+      <a href="track.html" class="btn btn-primary btn-back">Back to Order Status</a>
+    </section>
+  </main>
+
+  <script type="module" src="payment.js"></script>
+</body>
+</html>

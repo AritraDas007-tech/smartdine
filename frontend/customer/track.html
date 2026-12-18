@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Track Order</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="track.css">
+</head>
+<body>
+  <header class="cust-header">
+    <div class="cust-header-inner">
+      <a href="menu.html" class="btn btn-outline btn-sm">&larr; Menu</a>
+      <div class="brand-title">⏱️ Order Status</div>
+      <a href="payment.html" class="btn btn-outline btn-sm">Bill</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="track-error" class="error-banner" role="alert" hidden></div>
+
+    <div id="track-loading" class="loading-box" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading your orders...</span>
+    </div>
+
+    <div id="track-empty" class="card empty-state" hidden>
+      <h2>No orders yet</h2>
+      <p>Your placed orders will appear here with live kitchen status.</p>
+      <a href="menu.html" class="btn btn-primary btn-inline">Order Food</a>
+    </div>
+
+    <section id="orders-list" class="orders-list" aria-label="Session orders"></section>
+  </main>
+
+  <script type="module" src="track.js"></script>
+</body>
+</html>
