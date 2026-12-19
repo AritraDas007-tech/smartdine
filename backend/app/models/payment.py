@@ -1,13 +1,15 @@
 import enum
+from datetime import datetime
 from decimal import Decimal
 from typing import Optional
-from sqlalchemy import String, Numeric, Enum, ForeignKey
+from sqlalchemy import String, Numeric, Enum, DateTime, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base, TimestampMixin
 
 
 class PaymentStatus(str, enum.Enum):
     PENDING = "PENDING"
+    PAID = "PAID"
     SUCCESSFUL = "SUCCESSFUL"
     FAILED = "FAILED"
     REFUNDED = "REFUNDED"
@@ -45,9 +47,12 @@ class Payment(Base, TimestampMixin):
     razorpay_order_id: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
     razorpay_payment_id: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
     razorpay_signature: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    cashier_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    paid_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Relationships
     order: Mapped["Order"] = relationship("Order", back_populates="payments")
+    cashier: Mapped[Optional["User"]] = relationship("User")
 
 
 class Invoice(Base, TimestampMixin):

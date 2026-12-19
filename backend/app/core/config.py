@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = str(Path(__file__).resolve().parents[2] / "uploads")
     MAX_UPLOAD_SIZE_MB: int = 2
     FRONTEND_BASE_URL: str = ""
+    DEFAULT_GSTIN: str = ""
 
     model_config = SettingsConfigDict(
         env_file=(str(Path(__file__).resolve().parents[3] / ".env"), ".env"),

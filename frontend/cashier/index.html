@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Cashier &amp; Billing</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="cashier.css">
+</head>
+<body>
+  <header class="cashier-header">
+    <div class="cashier-header-inner">
+      <div class="brand-title">
+        <span>💳</span> SmartDine Cashier
+      </div>
+      <div class="cashier-user-controls">
+        <span id="ws-status-pill" class="ws-pill ws-connecting">Connecting...</span>
+        <span id="user-display-name" class="user-name">Loading...</span>
+        <span id="user-role-badge" class="badge badge-success">Cashier</span>
+        <a href="/cashier/invoices.html" class="btn btn-outline btn-sm">Invoices</a>
+        <a id="dashboard-link" href="/admin/dashboard.html" class="btn btn-outline btn-sm" hidden>Dashboard</a>
+        <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cashier-main">
+    <div id="cashier-error" class="error-banner" role="alert" hidden></div>
+
+    <!-- Dashboard Summary Cards -->
+    <section class="stats-grid" aria-label="Cashier Summary Metrics">
+      <article class="stat-card stat-pending">
+        <span class="stat-label">Pending Bills</span>
+        <strong id="stat-pending-bills" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-paid">
+        <span class="stat-label">Paid Today</span>
+        <strong id="stat-paid-today" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-revenue">
+        <span class="stat-label">Revenue Today</span>
+        <strong id="stat-revenue-today" class="stat-value">₹0.00</strong>
+      </article>
+      <article class="stat-card stat-completed">
+        <span class="stat-label">Completed Orders</span>
+        <strong id="stat-completed-orders" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <div class="cashier-workspace">
+      <!-- Left: Orders List -->
+      <section class="panel" aria-labelledby="orders-heading">
+        <div class="panel-header">
+          <h1 id="orders-heading">Orders &amp; Bills</h1>
+          <div class="filter-tabs" role="group" aria-label="Filter orders">
+            <button type="button" class="filter-chip active" data-status-filter="SERVED">Pending Bill</button>
+            <button type="button" class="filter-chip" data-status-filter="COMPLETED">Completed</button>
+            <button type="button" class="filter-chip" data-status-filter="ALL">All</button>
+          </div>
+        </div>
+
+        <div id="orders-loading" class="loading-box" hidden>Loading orders...</div>
+        <div id="orders-empty" class="empty-box" hidden>No orders found for this filter.</div>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+      <!-- Right: Bill & Payment Screen -->
+      <section class="panel" aria-labelledby="bill-heading">
+        <div class="panel-header">
+          <h2 id="bill-heading">Bill &amp; Payment</h2>
+        </div>
+
+        <div id="bill-placeholder" class="empty-box">
+          Select an order on the left to generate a bill or collect payment.
+        </div>
+
+        <div id="bill-detail" class="bill-detail" hidden>
+          <div class="bill-meta-grid">
+            <div><span class="meta-label">Order:</span> <strong id="bill-order-number">-</strong></div>
+            <div><span class="meta-label">Table:</span> <strong id="bill-table-number">-</strong></div>
+            <div><span class="meta-label">Customer:</span> <strong id="bill-customer-name">-</strong></div>
+            <div><span class="meta-label">Status:</span> <span id="bill-order-status" class="badge badge-pending">-</span></div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Price</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="bill-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="discount-row">
+            <label for="discount-input" class="form-label">Discount (₹)</label>
+            <input id="discount-input" type="number" min="0" step="0.01" value="0.00" class="form-control discount-input">
+          </div>
+
+          <div class="totals-box">
+            <div class="total-line"><span>Subtotal</span><span id="bill-subtotal">₹0.00</span></div>
+            <div class="total-line"><span>GST (CGST + SGST)</span><span id="bill-gst">₹0.00</span></div>
+            <div class="total-line"><span>Discount</span><span id="bill-discount">₹0.00</span></div>
+            <div class="total-line grand"><span>Grand Total</span><strong id="bill-grand-total">₹0.00</strong></div>
+          </div>
+
+          <div id="bill-action-buttons" class="bill-actions">
+            <button id="btn-generate-bill" type="button" class="btn btn-secondary">Generate Bill</button>
+            <div class="pay-methods-row">
+              <button type="button" class="btn btn-cash" data-pay-method="CASH">Receive Cash</button>
+              <button type="button" class="btn btn-card" data-pay-method="CARD">Receive Card</button>
+              <button type="button" class="btn btn-upi" data-pay-method="UPI">Receive UPI</button>
+            </div>
+            <button id="btn-complete-order" type="button" class="btn btn-primary">Complete Order</button>
+          </div>
+
+          <div id="bill-completed-actions" class="bill-actions" hidden>
+            <button id="btn-view-invoice" type="button" class="btn btn-primary">View Invoice</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Recent Invoices Section -->
+    <section class="panel" aria-labelledby="invoices-heading">
+      <div class="panel-header">
+        <h2 id="invoices-heading">Generated Invoices</h2>
+      </div>
+      <div id="invoices-empty" class="empty-box" hidden>No invoices generated yet.</div>
+      <div id="invoices-list" class="invoices-grid"></div>
+    </section>
+  </main>
+
+  <!-- Invoice Modal -->
+  <div id="invoice-modal" class="modal-overlay" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="inv-modal-title">
+      <div class="modal-header">
+        <h2 id="inv-modal-title">Tax Invoice</h2>
+        <button type="button" class="modal-close-btn" data-close="invoice-modal" aria-label="Close">&times;</button>
+      </div>
+      <div id="invoice-modal-body" class="invoice-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close="invoice-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="cashier.js"></script>
+</body>
+</html>

@@ -50,6 +50,8 @@ loginForm.addEventListener('submit', async (e) => {
       window.location.href = '/kitchen/index.html';
     } else if (role === 'waiter') {
       window.location.href = '/waiter/index.html';
+    } else if (role === 'cashier') {
+      window.location.href = '/cashier/index.html';
     } else {
       window.location.href = 'dashboard.html';
     }

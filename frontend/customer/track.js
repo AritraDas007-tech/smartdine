@@ -57,7 +57,9 @@ function renderOrderCard(order) {
   const cancelBtnHtml =
     order.status === 'PLACED'
       ? `<button type="button" class="btn btn-danger btn-sm btn-cancel" data-cancel-id="${order.order_id}">Cancel Order</button>`
-      : '';
+      : order.status === 'COMPLETED'
+        ? `<a href="/customer/payment.html" class="btn btn-primary btn-sm">View Receipt &amp; Continue</a>`
+        : '';
 
   return `
     <article class="card track-card">
@@ -138,6 +140,15 @@ function initRealtime() {
     if (data && data.status) {
       showToast(`Order status updated: ${data.status}`, 'info');
     }
+    fetchOrders(false);
+  });
+
+  wsClient.subscribe('order_completed', () => {
+    showToast('Payment completed! View your receipt.', 'success');
+    fetchOrders(false);
+  });
+
+  wsClient.subscribe('payment_completed', () => {
     fetchOrders(false);
   });
 

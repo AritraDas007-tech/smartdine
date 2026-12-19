@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Analytics Dashboard</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="brand-title">
+      <span>📈</span> SmartDine Analytics
+    </div>
+    <div class="admin-nav-links">
+      <a href="/admin/dashboard.html">Dashboard</a>
+      <a href="/admin/menu.html">Menu</a>
+      <a href="/admin/tables.html">Tables</a>
+      <a href="/admin/analytics/index.html" class="active">Analytics</a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">Loading...</span>
+      <span id="user-role-badge" class="badge badge-success">Owner</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="analytics-main">
+    <div id="analytics-error" class="error-banner" role="alert" hidden></div>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar card" aria-label="Date range and export controls">
+      <div class="period-chips" role="group" aria-label="Quick date filters">
+        <button type="button" class="filter-chip" data-period="today">Today</button>
+        <button type="button" class="filter-chip" data-period="yesterday">Yesterday</button>
+        <button type="button" class="filter-chip active" data-period="7d">Last 7 Days</button>
+        <button type="button" class="filter-chip" data-period="30d">Last 30 Days</button>
+        <button type="button" class="filter-chip" data-period="custom">Custom Range</button>
+      </div>
+
+      <div id="custom-range-box" class="custom-range" hidden>
+        <label for="start-date" class="sr-only">Start date</label>
+        <input id="start-date" type="date" class="form-control date-input">
+        <span>to</span>
+        <label for="end-date" class="sr-only">End date</label>
+        <input id="end-date" type="date" class="form-control date-input">
+        <button id="btn-apply-range" type="button" class="btn btn-primary btn-sm">Apply</button>
+      </div>
+
+      <div class="export-actions">
+        <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">Export CSV</button>
+        <button id="btn-export-json" type="button" class="btn btn-outline btn-sm">Export JSON</button>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key performance metrics">
+      <article class="kpi-card kpi-revenue">
+        <span class="kpi-label">Today's Revenue</span>
+        <strong id="kpi-revenue" class="kpi-value">₹0.00</strong>
+      </article>
+      <article class="kpi-card kpi-orders">
+        <span class="kpi-label">Today's Orders</span>
+        <strong id="kpi-orders" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-aov">
+        <span class="kpi-label">Average Order Value</span>
+        <strong id="kpi-aov" class="kpi-value">₹0.00</strong>
+      </article>
+      <article class="kpi-card kpi-active">
+        <span class="kpi-label">Active Orders</span>
+        <strong id="kpi-active" class="kpi-value">0</strong>
+      </article>
+    </section>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid" aria-label="Analytics charts">
+      <article class="card chart-card">
+        <h2>Revenue Trend</h2>
+        <div id="chart-revenue" class="bar-chart"></div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Orders Trend</h2>
+        <div id="chart-orders" class="bar-chart"></div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Order Status</h2>
+        <div id="chart-status" class="hbar-list"></div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Top Selling Items</h2>
+        <div id="chart-top-items" class="hbar-list"></div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Payment Distribution</h2>
+        <div id="chart-payments" class="hbar-list"></div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Table Utilization</h2>
+        <div id="table-util-summary" class="util-summary"></div>
+      </article>
+    </section>
+
+    <!-- Tables Grid -->
+    <section class="tables-grid" aria-label="Analytics data tables">
+      <article class="card">
+        <h2>Best Selling Items</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Item</th><th class="num">Qty Sold</th><th class="num">Revenue</th></tr>
+            </thead>
+            <tbody id="tbl-best-items"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Worst Selling Items</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Item</th><th class="num">Qty Sold</th><th class="num">Revenue</th></tr>
+            </thead>
+            <tbody id="tbl-worst-items"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card full-span">
+        <h2>Daily Revenue</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>Date</th><th class="num">Orders</th><th class="num">Revenue</th></tr>
+            </thead>
+            <tbody id="tbl-daily-revenue"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="analytics.js"></script>
+</body>
+</html>

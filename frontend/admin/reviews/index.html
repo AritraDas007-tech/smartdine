@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Review Management</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="brand-title">
+      <span>⭐</span> SmartDine Reviews
+    </div>
+    <div class="admin-nav-links">
+      <a href="/admin/dashboard.html">Dashboard</a>
+      <a href="/admin/menu.html">Menu</a>
+      <a href="/admin/tables.html">Tables</a>
+      <a href="/admin/analytics/index.html">Analytics</a>
+      <a href="/admin/reviews/index.html" class="active">Reviews</a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">Loading...</span>
+      <span id="user-role-badge" class="badge badge-success">Owner</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="reviews-main">
+    <div id="reviews-error" class="error-banner" role="alert" hidden></div>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid" aria-label="Review summary metrics">
+      <article class="summary-card s-avg">
+        <span class="s-label">Average Rating</span>
+        <strong id="stat-avg-rating" class="s-value">0.00 ★</strong>
+      </article>
+      <article class="summary-card s-total">
+        <span class="s-label">Total Reviews</span>
+        <strong id="stat-total-reviews" class="s-value">0</strong>
+      </article>
+      <article class="summary-card s-skip">
+        <span class="s-label">Total Skipped</span>
+        <strong id="stat-total-skipped" class="s-value">0</strong>
+      </article>
+      <article class="summary-card s-rate">
+        <span class="s-label">Review Rate</span>
+        <strong id="stat-review-rate" class="s-value">0.00%</strong>
+      </article>
+    </section>
+
+    <div class="reviews-workspace">
+      <!-- Rating Distribution -->
+      <section class="card" aria-labelledby="dist-heading">
+        <h2 id="dist-heading">Rating Distribution</h2>
+        <div id="rating-distribution" class="dist-list"></div>
+      </section>
+
+      <!-- Filters & Latest Reviews -->
+      <section class="card" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Latest Reviews</h2>
+          <span id="restaurant-scope-label" class="scope-pill">Restaurant</span>
+        </div>
+
+        <div class="filters-row">
+          <select id="filter-rating" class="form-control filter-input" aria-label="Filter by rating">
+            <option value="">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+
+          <select id="filter-skipped" class="form-control filter-input" aria-label="Filter by skipped status">
+            <option value="">All Status</option>
+            <option value="false">Submitted Only</option>
+            <option value="true">Skipped Only</option>
+          </select>
+
+          <input id="filter-start-date" type="date" class="form-control filter-input" aria-label="Start date">
+          <input id="filter-end-date" type="date" class="form-control filter-input" aria-label="End date">
+          <button id="btn-apply-filters" type="button" class="btn btn-primary btn-sm">Filter</button>
+        </div>
+
+        <div id="reviews-empty" class="empty-note" hidden>No reviews match these filters.</div>
+        <div id="reviews-list" class="reviews-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="reviews.js"></script>
+</body>
+</html>

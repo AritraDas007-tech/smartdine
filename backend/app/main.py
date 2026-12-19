@@ -14,6 +14,10 @@ from app.api.public import router as public_router
 from app.api.public_sessions import router as public_sessions_router
 from app.api.kitchen import router as kitchen_router
 from app.api.waiter import router as waiter_router
+from app.api.cashier import router as cashier_router
+from app.api.invoices import router as invoices_router
+from app.api.analytics import router as analytics_router
+from app.api.reviews import router as reviews_router
 from app.api.ws import router as ws_router
 
 app = FastAPI(
@@ -55,6 +59,10 @@ app.include_router(public_router)
 app.include_router(public_sessions_router)
 app.include_router(kitchen_router)
 app.include_router(waiter_router)
+app.include_router(cashier_router)
+app.include_router(invoices_router)
+app.include_router(analytics_router)
+app.include_router(reviews_router)
 app.include_router(ws_router)
 
 

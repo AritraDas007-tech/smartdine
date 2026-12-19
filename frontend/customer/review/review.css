@@ -1,0 +1,115 @@
+/* Customer Review & Feedback Styles */
+
+.review-card,
+.thank-you-card {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+}
+
+.review-title {
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+  margin-bottom: 0.35rem;
+}
+
+.review-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.error-banner {
+  background-color: #ffebee;
+  color: var(--error-color);
+  border: 1px solid #ffcdd2;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.stars-group {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 2.35rem;
+  line-height: 1;
+  color: #cfd8dc;
+  cursor: pointer;
+  padding: 0.2rem;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-btn:hover,
+.star-btn.active {
+  color: #f4a261;
+  transform: scale(1.08);
+}
+
+.rating-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.review-actions .btn {
+  min-height: 46px;
+}
+
+.thank-you-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  animation: thank-pop 0.45s ease-out;
+}
+
+@keyframes thank-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.thank-you-card h2 {
+  color: var(--secondary-color);
+  margin-bottom: 0.45rem;
+}
+
+.thank-you-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

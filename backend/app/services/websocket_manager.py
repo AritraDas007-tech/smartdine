@@ -247,6 +247,42 @@ class WebSocketManager:
             data=order_data,
         )
 
+    async def emit_payment_completed(
+        self,
+        restaurant_id: int,
+        table_session_id: int,
+        payment_data: Dict[str, Any],
+        order_data: Dict[str, Any],
+    ) -> None:
+        """
+        Broadcasts `payment_completed` and `order_completed` to admin, waiter,
+        and the originating customer table session.
+        """
+        await self.broadcast_to_groups(
+            restaurant_id=restaurant_id,
+            groups=("admin", "waiter"),
+            event_type="payment_completed",
+            data=payment_data,
+        )
+        await self.broadcast_to_groups(
+            restaurant_id=restaurant_id,
+            groups=("admin", "waiter"),
+            event_type="order_completed",
+            data=order_data,
+        )
+        await self.broadcast_to_customer_session(
+            restaurant_id=restaurant_id,
+            session_id=table_session_id,
+            event_type="payment_completed",
+            data=payment_data,
+        )
+        await self.broadcast_to_customer_session(
+            restaurant_id=restaurant_id,
+            session_id=table_session_id,
+            event_type="order_completed",
+            data=order_data,
+        )
+
     def get_group_connection_count(self, restaurant_id: int, group: str) -> int:
         """Returns the number of active connections in a restaurant staff group."""
         return len(self._group_connections.get(restaurant_id, {}).get(group, {}))

@@ -1,10 +1,13 @@
-/* Customer Bill & Payment Summary Styles */
+/* Customer Bill, Payment Successful & Invoice Summary Styles */
 
 .cust-header {
   background-color: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   padding: 0.75rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .cust-header-inner {
@@ -29,16 +32,89 @@
   margin-bottom: 1rem;
 }
 
-.bill-title {
-  font-size: 1.3rem;
+.loading-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: pay-spin 0.8s linear infinite;
+}
+
+@keyframes pay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.paid-banner {
+  text-align: center;
+  background-color: #f0f9f8;
+  border-color: #b2dfdb;
+}
+
+.paid-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.paid-banner h1,
+.pending-banner h1 {
+  font-size: 1.35rem;
   color: var(--secondary-color);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.paid-banner p {
+  font-size: 0.92rem;
+  color: #2e7d32;
 }
 
 .bill-sub {
   font-size: 0.88rem;
   color: var(--text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.pending-note {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.summary-heading {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  margin-bottom: 0.75rem;
+}
+
+.invoice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background-color: var(--bg-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.meta-row span {
+  color: var(--text-muted);
 }
 
 .bill-orders {
@@ -62,20 +138,16 @@
   justify-content: space-between;
   font-size: 1.15rem;
   color: var(--secondary-color);
-}
-
-.notice-card h2 {
-  font-size: 1.1rem;
-  color: var(--secondary-color);
-  margin-bottom: 0.4rem;
-}
-
-.notice-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
   margin-bottom: 1rem;
 }
 
-.btn-back {
+.bill-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.btn-continue {
   text-decoration: none;
+  min-height: 46px;
 }

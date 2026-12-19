@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Feedback &amp; Review</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-title">
+      <span>🍽️</span> SmartDine Feedback
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="review-card" class="card review-card" aria-labelledby="review-heading">
+      <h1 id="review-heading" class="review-title">How was your meal?</h1>
+      <p id="review-sub" class="review-sub">Your feedback is optional and helps us serve you better.</p>
+
+      <div id="review-error" class="error-banner" role="alert" hidden></div>
+
+      <form id="review-form">
+        <div class="stars-group" role="radiogroup" aria-label="Star rating from 1 to 5">
+          <button type="button" class="star-btn" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+        <div id="rating-label" class="rating-label">Tap a star to rate</div>
+
+        <div class="form-group">
+          <label for="review-comment" class="form-label">Comment (Optional)</label>
+          <textarea
+            id="review-comment"
+            class="form-control"
+            rows="3"
+            maxlength="500"
+            placeholder="Tell us what you loved or what we can improve..."
+          ></textarea>
+          <div id="char-counter" class="char-counter">0 / 500</div>
+        </div>
+
+        <div class="review-actions">
+          <button id="btn-submit-review" type="submit" class="btn btn-primary">Submit Review</button>
+          <button id="btn-skip-review" type="button" class="btn btn-outline">Skip Review</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="thank-you-card" class="card thank-you-card" hidden>
+      <div class="thank-you-icon">🙏</div>
+      <h2>Thank you for dining with us.</h2>
+      <p id="thank-you-sub">Your session has ended. We look forward to welcoming you again!</p>
+    </section>
+  </main>
+
+  <script type="module" src="review.js"></script>
+</body>
+</html>

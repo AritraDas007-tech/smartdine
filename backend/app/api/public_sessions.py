@@ -287,7 +287,15 @@ def get_order(order_id: int, current: dict = Depends(get_public_user), db: Sessi
         )
         for oi in order.order_items
     ]
-    return OrderDetailResponse(**_order_summary(order).model_dump(), items=items)
+    latest_payment = order.payments[-1] if order.payments else None
+    return OrderDetailResponse(
+        **_order_summary(order).model_dump(),
+        items=items,
+        payment_method=latest_payment.method.value if latest_payment else None,
+        payment_status=latest_payment.status.value if latest_payment else None,
+        paid_at=latest_payment.paid_at if latest_payment else None,
+        invoice_number=order.invoice.invoice_number if order.invoice else None,
+    )
 
 
 @router.delete("/orders/{order_id}", response_model=OrderResponse)

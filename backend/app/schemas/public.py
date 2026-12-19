@@ -89,3 +89,7 @@ class OrderDetailItem(BaseModel):
 
 class OrderDetailResponse(OrderResponse):
     items: List[OrderDetailItem]
+    payment_method: Optional[str] = None
+    payment_status: Optional[str] = None
+    paid_at: Optional[datetime] = None
+    invoice_number: Optional[str] = None

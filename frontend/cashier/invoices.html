@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Tax Invoices</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="invoices.css">
+</head>
+<body>
+  <header class="inv-header no-print">
+    <div class="inv-header-inner">
+      <div class="brand-title">
+        <span>🧾</span> SmartDine Invoices
+      </div>
+      <div class="inv-nav-controls">
+        <a href="/cashier/index.html" class="btn btn-outline btn-sm">&larr; Cashier Billing</a>
+        <span id="user-display-name" class="user-name">Loading...</span>
+        <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="inv-main">
+    <div id="inv-error" class="error-banner no-print" role="alert" hidden></div>
+
+    <div class="inv-workspace">
+      <!-- Left: Invoice List -->
+      <section class="panel no-print" aria-labelledby="inv-list-heading">
+        <div class="panel-header">
+          <h1 id="inv-list-heading">Invoices</h1>
+          <input id="inv-search" type="search" class="form-control search-input" placeholder="Search invoice # or order #..." autocomplete="off">
+        </div>
+
+        <div id="inv-loading" class="loading-box" hidden>Loading invoices...</div>
+        <div id="inv-empty" class="empty-box" hidden>No invoices found.</div>
+        <div id="inv-list" class="inv-list"></div>
+      </section>
+
+      <!-- Right: Invoice Details & Print Sheet -->
+      <section class="panel printable-panel" aria-labelledby="inv-detail-heading">
+        <div class="panel-header no-print">
+          <h2 id="inv-detail-heading">Invoice Details</h2>
+          <div id="inv-actions" class="inv-actions" hidden>
+            <button id="btn-print" type="button" class="btn btn-secondary btn-sm">Print</button>
+            <button id="btn-download-pdf" type="button" class="btn btn-primary btn-sm">Download PDF</button>
+          </div>
+        </div>
+
+        <div id="inv-placeholder" class="empty-box no-print">
+          Select an invoice from the list to view, print, or download PDF.
+        </div>
+
+        <article id="inv-sheet" class="invoice-sheet" hidden>
+          <div class="sheet-header">
+            <div>
+              <h2 id="sheet-rest-name" class="rest-name">-</h2>
+              <p id="sheet-rest-addr" class="rest-meta"></p>
+              <p id="sheet-rest-gstin" class="rest-meta"></p>
+            </div>
+            <div class="sheet-title-right">
+              <div class="tax-label">TAX INVOICE</div>
+              <strong id="sheet-inv-number">-</strong>
+              <div id="sheet-date" class="rest-meta">-</div>
+            </div>
+          </div>
+
+          <div class="sheet-meta-grid">
+            <div><span class="meta-label">Order #:</span> <strong id="sheet-order-number">-</strong></div>
+            <div><span class="meta-label">Table:</span> <strong id="sheet-table">-</strong></div>
+            <div><span class="meta-label">Customer:</span> <strong id="sheet-customer">-</strong></div>
+            <div><span class="meta-label">Cashier:</span> <strong id="sheet-cashier">-</strong></div>
+            <div><span class="meta-label">Payment Method:</span> <strong id="sheet-method">-</strong></div>
+            <div><span class="meta-label">Payment Status:</span> <span id="sheet-status" class="badge badge-success">-</span></div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Unit Price</th>
+                  <th class="num">Line Total</th>
+                </tr>
+              </thead>
+              <tbody id="sheet-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="sheet-totals">
+            <div class="total-row"><span>Subtotal</span><span id="sheet-subtotal">₹0.00</span></div>
+            <div class="total-row"><span>CGST (<span id="sheet-cgst-rate">2.50</span>%)</span><span id="sheet-cgst">₹0.00</span></div>
+            <div class="total-row"><span>SGST (<span id="sheet-sgst-rate">2.50</span>%)</span><span id="sheet-sgst">₹0.00</span></div>
+            <div class="total-row"><span>Discount</span><span id="sheet-discount">₹0.00</span></div>
+            <div class="total-row grand"><span>Grand Total</span><strong id="sheet-grand-total">₹0.00</strong></div>
+          </div>
+
+          <p class="sheet-footer">Thank you for dining with us!</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="invoices.js"></script>
+</body>
+</html>
