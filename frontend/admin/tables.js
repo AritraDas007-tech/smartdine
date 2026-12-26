@@ -107,7 +107,9 @@ async function fetchAndRenderQrCodes() {
   await Promise.all(
     tables.map(async (table) => {
       try {
-        const blob = await apiRequest(`/admin/tables/${table.id}/qr`);
+        const blob = await apiRequest(`/admin/tables/${table.id}/qr?t=${Date.now()}`, {
+          cache: 'no-store',
+        });
         const objectUrl = URL.createObjectURL(blob);
         qrBlobUrls.set(table.id, objectUrl);
 

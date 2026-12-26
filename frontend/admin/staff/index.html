@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartDine AI - Staff Management</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="staff.css">
+</head>
+<body>
+  <nav class="admin-navbar">
+    <div class="brand-title">
+      <span>👥</span> SmartDine Staff
+    </div>
+    <div class="admin-nav-links">
+      <a href="/admin/dashboard.html">Dashboard</a>
+      <a href="/admin/menu.html">Menu</a>
+      <a href="/admin/tables.html">Tables</a>
+      <a href="/admin/analytics/index.html">Analytics</a>
+      <a href="/admin/reviews/index.html">Reviews</a>
+      <a href="/admin/staff/index.html" class="active">Staff</a>
+    </div>
+    <div class="user-profile-badge">
+      <span id="user-display-name" class="user-name">Loading...</span>
+      <span id="user-role-badge" class="badge badge-success">Owner</span>
+      <button id="btn-logout" class="btn btn-outline btn-sm" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main class="staff-main">
+    <div id="staff-error" class="error-banner" role="alert" hidden></div>
+
+    <!-- Staff Dashboard Cards -->
+    <section class="stats-grid" aria-label="Staff summary">
+      <article class="stat-card s-total">
+        <span class="stat-label">Total Staff</span>
+        <strong id="stat-total-staff" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card s-active">
+        <span class="stat-label">Active Employees</span>
+        <strong id="stat-active-staff" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card s-checkin">
+        <span class="stat-label">Checked In Now</span>
+        <strong id="stat-checked-in" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card s-shifts">
+        <span class="stat-label">Active Shifts</span>
+        <strong id="stat-shifts" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <!-- View Tabs -->
+    <div class="tabs-bar" role="tablist" aria-label="Staff sections">
+      <button type="button" class="tab-btn active" data-tab="employees">Employee List</button>
+      <button type="button" class="tab-btn" data-tab="attendance">Attendance</button>
+      <button type="button" class="tab-btn" data-tab="shifts">Shifts</button>
+    </div>
+
+    <!-- Tab 1: Employees -->
+    <section id="tab-employees" class="card tab-panel">
+      <div class="panel-header">
+        <h1>Employees</h1>
+        <button id="btn-add-employee" type="button" class="btn btn-primary btn-sm">+ Add Employee</button>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Join Date</th>
+              <th>Last Login</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employees-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Attendance -->
+    <section id="tab-attendance" class="card tab-panel" hidden>
+      <div class="panel-header">
+        <h2>Attendance Log</h2>
+        <div class="att-controls">
+          <select id="att-employee-select" class="form-control att-select" aria-label="Select employee"></select>
+          <button id="btn-check-in" type="button" class="btn btn-primary btn-sm">Check In</button>
+          <button id="btn-check-out" type="button" class="btn btn-secondary btn-sm">Check Out</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Check In</th>
+              <th>Check Out</th>
+              <th class="num">Working Hours</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Shifts -->
+    <section id="tab-shifts" class="card tab-panel" hidden>
+      <div class="panel-header">
+        <h2>Shift Management</h2>
+        <button id="btn-add-shift" type="button" class="btn btn-primary btn-sm">+ Add Shift</button>
+      </div>
+      <div id="shifts-empty" class="empty-note" hidden>No shifts configured yet.</div>
+      <div id="shifts-grid" class="shifts-grid"></div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="employee-modal" class="modal-overlay" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+      <div class="modal-header">
+        <h2 id="emp-modal-title">Add Employee</h2>
+        <button type="button" class="modal-close-btn" data-close="employee-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="employee-form" novalidate>
+        <input type="hidden" id="emp-id">
+        <div id="emp-form-error" class="error-banner" role="alert" hidden></div>
+
+        <div class="form-group">
+          <label for="emp-name" class="form-label">Full Name *</label>
+          <input id="emp-name" type="text" class="form-control" required minlength="3" maxlength="100" placeholder="Letters and spaces only">
+          <small id="err-emp-name" class="field-error" hidden></small>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emp-email" class="form-label">Email *</label>
+            <input id="emp-email" type="email" class="form-control" required placeholder="name@restaurant.com">
+            <small id="err-emp-email" class="field-error" hidden></small>
+          </div>
+          <div class="form-group">
+            <label for="emp-phone" class="form-label">Phone (10 digits) *</label>
+            <input id="emp-phone" type="tel" inputmode="numeric" class="form-control" required maxlength="10" placeholder="9876543210">
+            <small id="err-emp-phone" class="field-error" hidden></small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emp-role" class="form-label">Role *</label>
+            <select id="emp-role" class="form-control" required>
+              <option value="waiter">Waiter</option>
+              <option value="chef">Kitchen</option>
+              <option value="cashier">Cashier</option>
+              <option value="manager">Manager</option>
+              <option value="owner">Owner</option>
+            </select>
+            <small id="err-emp-role" class="field-error" hidden></small>
+          </div>
+          <div class="form-group">
+            <label for="emp-status" class="form-label">Status *</label>
+            <select id="emp-status" class="form-control" required>
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+            <small id="err-emp-status" class="field-error" hidden></small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emp-shift" class="form-label">Shift (Optional)</label>
+            <select id="emp-shift" class="form-control">
+              <option value="">No Shift Assigned</option>
+            </select>
+            <small id="err-emp-shift" class="field-error" hidden></small>
+          </div>
+          <div class="form-group">
+            <label for="emp-join-date" class="form-label">Join Date</label>
+            <input id="emp-join-date" type="date" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emp-code" class="form-label">Employee ID (Optional)</label>
+            <input id="emp-code" type="text" class="form-control" maxlength="32" placeholder="e.g. EMP-010">
+          </div>
+          <div class="form-group">
+            <label for="emp-password" class="form-label">Password <span id="pwd-hint" class="muted-hint">(Required for new employee)</span></label>
+            <input id="emp-password" type="password" class="form-control" minlength="6">
+            <small id="err-emp-password" class="field-error" hidden></small>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="employee-modal">Cancel</button>
+          <button id="btn-save-employee" type="submit" class="btn btn-primary">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Shift Modal -->
+  <div id="shift-modal" class="modal-overlay" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="shift-modal-title">
+      <div class="modal-header">
+        <h2 id="shift-modal-title">Add Shift</h2>
+        <button type="button" class="modal-close-btn" data-close="shift-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="shift-form">
+        <input type="hidden" id="shift-id">
+        <div class="form-group">
+          <label for="shift-name" class="form-label">Shift Name</label>
+          <input id="shift-name" type="text" class="form-control" required placeholder="e.g. Morning Shift">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shift-start" class="form-label">Start Time</label>
+            <input id="shift-start" type="time" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="shift-end" class="form-label">End Time</label>
+            <input id="shift-end" type="time" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Assigned Employees</span>
+          <div id="shift-employees-checklist" class="checklist-box"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close="shift-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Shift</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="staff.js"></script>
+</body>
+</html>

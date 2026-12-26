@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -38,6 +39,9 @@ def login(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Inactive user account"
         )
+
+    user.last_login = datetime.now(timezone.utc)
+    db.commit()
 
     role_str = user.role.value if isinstance(user.role, UserRole) else str(user.role)
 

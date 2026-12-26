@@ -59,3 +59,7 @@ Thumbs.db
 # User uploads
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Startup base URL tracking state
+.last_base_url
+backend/.last_base_url

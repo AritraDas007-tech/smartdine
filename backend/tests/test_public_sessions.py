@@ -124,30 +124,53 @@ def test_menu_returns_active_items_with_string_prices(ctx):
         assert isinstance(item["gst_rate"], str)
 
 
+def _first_available_item():
+    """Returns an active, available MenuItem for spice-garden."""
+    db = SessionLocal()
+    try:
+        item = (
+            db.query(MenuItem)
+            .filter_by(restaurant_id=1, is_active=True, is_available=True)
+            .order_by(MenuItem.id.asc())
+            .first()
+        )
+        assert item is not None, "Expected at least one active available menu item"
+        return item
+    finally:
+        db.close()
+
+
 def test_order_success_computes_totals_server_side(ctx):
     token = _session(ctx["qr"])["session_token"]
-    # Paneer Tikka (id 1): price 240.00, gst 5%, quantity 2, no modifiers
+    item = _first_available_item()
     resp = client.post(
         "/public/orders",
         headers=_auth(token),
-        json={"items": [{"menu_item_id": 1, "quantity": 2}]},
+        json={"items": [{"menu_item_id": item.id, "quantity": 2}]},
     )
     assert resp.status_code == 201, resp.text
     body = resp.json()
     assert body["status"] == "PLACED"
-    # 240.00 + 12.00 GST = 252.00 per unit, x2 = 504.00
-    assert Decimal(body["total"]) == Decimal("504.00")
+    unit_price = Decimal(str(item.price))
+    gst_rate = Decimal(str(item.gst_rate))
+    expected_subtotal = (unit_price * 2).quantize(Decimal("0.01"))
+    expected_gst = (expected_subtotal * gst_rate / Decimal("100")).quantize(Decimal("0.01"))
+    assert Decimal(body["total"]) == expected_subtotal + expected_gst
 
 
 def test_order_ignores_client_supplied_prices(ctx):
     token = _session(ctx["qr"])["session_token"]
+    item = _first_available_item()
     resp = client.post(
         "/public/orders",
         headers=_auth(token),
-        json={"items": [{"menu_item_id": 1, "quantity": 1, "price": "0.01", "total": "0.01"}]},
+        json={"items": [{"menu_item_id": item.id, "quantity": 1, "price": "0.01", "total": "0.01"}]},
     )
     assert resp.status_code == 201
-    assert Decimal(resp.json()["total"]) == Decimal("252.00")
+    unit_price = Decimal(str(item.price))
+    gst_rate = Decimal(str(item.gst_rate))
+    expected_gst = (unit_price * gst_rate / Decimal("100")).quantize(Decimal("0.01"))
+    assert Decimal(resp.json()["total"]) == (unit_price + expected_gst).quantize(Decimal("0.01"))
 
 
 def test_order_rejects_bad_quantity(ctx):

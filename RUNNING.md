@@ -7,13 +7,13 @@ SmartDine AI runs as a **single FastAPI server** that serves both the backend AP
 From `d:\smartdine\backend`:
 
 ```powershell
-uvicorn app.main:app --reload
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 Or from the project root (`d:\smartdine`):
 
 ```powershell
-.\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --reload
+.\.venv\Scripts\uvicorn.exe app.main:app --app-dir backend --host 0.0.0.0 --port 8000 --reload
 ```
 
 ## Access URLs

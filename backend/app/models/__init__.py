@@ -7,6 +7,7 @@ from app.models.order import Order, OrderItem, OrderStatus
 from app.models.payment import Payment, Invoice, PaymentStatus, PaymentMethod, InvoiceStatus
 from app.models.review import Review
 from app.models.inventory import InventoryItem
+from app.models.staff import Attendance, Shift, ShiftAssignment
 
 __all__ = [
     "Base",
@@ -31,4 +32,7 @@ __all__ = [
     "InvoiceStatus",
     "Review",
     "InventoryItem",
+    "Attendance",
+    "Shift",
+    "ShiftAssignment",
 ]

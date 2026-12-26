@@ -1,14 +1,19 @@
 import io
+import logging
 from datetime import datetime, timezone
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 import jwt
 import qrcode
+from qrcode.image.pil import PilImage
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.config import settings
+from app.core.config import settings, get_app_base_url
 from app.models.restaurant import Restaurant
 from app.models.table import Table
+
+
+logger = logging.getLogger(__name__)
 
 
 def generate_table_qr_token(restaurant_id: int, table_id: int, qr_version: str) -> str:
@@ -41,12 +46,14 @@ def decode_table_qr_token(token: str) -> Dict[str, Any]:
     return payload
 
 
-def build_customer_table_url(token: str) -> str:
-    """Builds the customer landing URL with the table token query param."""
-    base_url = settings.FRONTEND_BASE_URL.strip().rstrip("/")
-    if base_url:
-        return f"{base_url}/customer/?t={token}"
-    return f"/customer/?t={token}"
+def build_customer_table_url(token: str, request: Optional[Any] = None) -> str:
+    """
+    Builds the full customer landing URL with the table token query param
+    using `get_app_base_url(request)`.
+    """
+    base_url = get_app_base_url(request)
+    logger.debug("Generating QR using Base URL=%s", base_url)
+    return f"{base_url}/customer/?t={token}"
 
 
 def resolve_active_table_from_qr_token(db: Session, token: str) -> Table:
@@ -140,7 +147,7 @@ def generate_qr_code_png_bytes(data: str) -> bytes:
     qr.add_data(data)
     qr.make(fit=True)
 
-    img = qr.make_image(fill_color="black", back_color="white")
+    img = qr.make_image(image_factory=PilImage, fill_color="black", back_color="white")
     buffer = io.BytesIO()
     img.save(buffer, format="PNG")
     return buffer.getvalue()
